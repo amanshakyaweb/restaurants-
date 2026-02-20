@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<style>
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "YOUR_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT",
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+</script>
+
+
+</head>
+
+<body>
+
+<header>
+<h1>SUNO</h1>
+<nav>
+<a href="#menu">Menu</a>
+<a href="#booking">Booking</a>
+<a href="#reviews">Reviews</a>
+</nav>
+<div class="toggle" onclick="toggleMode()">Dark / Light</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<div class="slide"></div>
+<div class="slide"></div>
+<div class="slide"></div>
+<div class="slide"></div>
+<div class="slide"></div>
+
+<div class="hero-content">
+<div>
+<h2>Premium Fast Food</h2>
+<p>Luxury Taste • Fast Service</p>
+</div>
+</div>
+</div>
+
+
+<section id="restaurant-about">
+  <h2 class="title">About Our Restaurant</h2>
+
+  <div style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center">
+
+    <img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg"
+         style=" height:600px ; width:100%;border-radius:20px; object-fit: cover;">
+
+    <div>
+      <h3 style="color:var(--accent)">SUNO Premium Restaurant</h3>
+      <p style="line-height:1.8;color:var(--muted)">
+        SUNO Restaurant ek premium fast-food restaurant hai jo
+        fresh ingredients, luxury environment aur fast service ke
+        liye jana jata hai.  
+        Hamara aim sirf khana dena nahi balki
+        **ek yaadgar food experience** dena hai.
+      </p>
+
+      <p style="margin-top:15px;line-height:1.8;color:var(--muted)">
+        Yahan hygiene, quality aur customer satisfaction
+        sabse pehle rakhi jati hai.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section id="gallery">
+  <h2 class="title">Restaurant Gallery</h2>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px">
+
+    <img src="https://images.pexels.com/photos/7772194/pexels-photo-7772194.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/265920/pexels-photo-265920.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/7245469/pexels-photo-7245469.jpeg" class="gallery-img">
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9" class="gallery-img">
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1" class="gallery-img">
+    <img src="https://images.pexels.com/photos/763934/pexels-photo-763934.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/1121480/pexels-photo-1121480.jpeg" class="gallery-img">
+        <img src="https://images.pexels.com/photos/1015568/pexels-photo-1015568.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/1872892/pexels-photo-1872892.jpeg" class="gallery-img">
+     <img src="https://images.pexels.com/photos/1872889/pexels-photo-1872889.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/14885437/pexels-photo-14885437.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/1486637/pexels-photo-1486637.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/9543873/pexels-photo-9543873.jpeg" class="gallery-img">
+       <img src="https://images.pexels.com/photos/7600420/pexels-photo-7600420.jpeg" class="gallery-img">
+    <img src="https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg" class="gallery-img">
+
+
+  </div>
+</section>
+
+<style>
+.gallery-img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:20px;
+  transition:.5s;
+}
+.gallery-img:hover{
+  transform:scale(1.08);
+}
+</style>
+
+
+
+
+
+<!-- MENU -->
+<section id="menu">
+<h2 class="title">50+ Fast Food Menu</h2>
+<div class="menu">
+
+<!-- ===== 50 ITEMS ===== -->
+<script>
+let items=[
+"Cheese Burger","Chicken Burger","Beef Burger","Zinger Burger","Double Patty",
+"Veg Burger","Pizza Margherita","Chicken Pizza","BBQ Pizza","Pepperoni",
+"Hot Dog","Corn Dog","Fish Burger","Shrimp Pizza","Seafood Pasta",
+"Milk Shake","Chocolate Shake","Vanilla Shake","Strawberry Shake","Ice Cream",
+"Brownie","Cheese Cake","Donut","Cup Cake"
+];
+document.write(items.map(i=>`
+<div class="card reveal">
+<img src="https://source.unsplash.com/400x300/?food,${i}">
+<div class="info">
+<h3>${i}</h3>
+<p class="price">$${(Math.random()*10+3).toFixed(2)}</p>
+<button class="btn" onclick="addToCart()">Add to Cart</button>
+</div>
+</div>
+`).join(""));
+</script>
+
+</div>
+</section>
+
+<div class="cart">Cart: <span id="count">0</span></div>
+<!-- ================= CART MODAL ================= -->
+<div id="cartModal" style="
+position:fixed; inset:0; background:rgba(0,0,0,.7);
+display:none; align-items:center; justify-content:center; z-index:2000">
+
+<div style="background:var(--card); width:90%; max-width:500px;
+padding:25px; border-radius:20px">
+
+<h2 style="color:var(--accent)">Your Cart</h2>
+<div id="cartItems"></div>
+
+<h3>Total: $<span id="totalPrice">0</span></h3>
+
+<button class="btn" onclick="openCheckout()">Checkout</button>
+<button class="btn" style="background:#ef4444" onclick="closeCart()">Close</button>
+</div>
+</div>
+<!-- ================= CHECKOUT ================= -->
+<div id="checkout" style="
+position:fixed; inset:0; background:rgba(0,0,0,.7);
+display:none; align-items:center; justify-content:center; z-index:3000">
+
+<form style="background:var(--card); padding:30px; border-radius:20px; width:90%; max-width:400px">
+<h2>Checkout</h2>
+<input placeholder="Full Name" required style="width:100%;margin:8px 0;padding:10px">
+<input placeholder="Phone" required style="width:100%;margin:8px 0;padding:10px">
+<input placeholder="Address" required style="width:100%;margin:8px 0;padding:10px">
+<button class="btn" type="submit">Place Order</button>
+<button type="button" class="btn" style="background:#ef4444" onclick="closeCheckout()">Cancel</button>
+</form>
+</div>
+<section id="hallBooking">
+<h2 class="title">Book Your Event Hall</h2>
+
+<form style="max-width:500px;margin:auto;background:var(--card);
+padding:25px;border-radius:20px">
+
+<input placeholder="Your Name" required style="width:100%;margin:8px;padding:10px">
+<input type="date" required style="width:100%;margin:8px;padding:10px">
+<select id="hallType" style="width:100%;margin:8px;padding:10px">
+<option value="500">Silver Hall - $500</option>
+<option value="1000">Gold Hall - $1000</option>
+<option value="2000">Platinum Hall - $2000</option>
+</select>
+
+<p>Total Price: $<span id="hallPrice">500</span></p>
+
+<button class="btn">Book Now</button>
+</form>
+</section>
+<section id="reviews">
+<h2 class="title">Happy Customers</h2>
+
+<div style="overflow:hidden">
+<div id="reviewSlider" style="display:flex;gap:20px;transition:.6s">
+
+<div class="review">⭐⭐⭐⭐⭐ Amazing food & service</div>
+<div class="review">⭐⭐⭐⭐⭐ Luxury vibe</div>
+<div class="review">⭐⭐⭐⭐⭐ Best fast food</div>
+<div class="review">⭐⭐⭐⭐⭐ Worth every penny</div>
+<div class="review">⭐⭐⭐⭐⭐ Five star experience</div>
+
+</div>
+</div>
+</section>
+
+
+
+<section id="owner">
+  <h2 class="title">Restaurant Owner</h2>
+
+  <div style="
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:40px;
+    align-items:center;
+    max-width:900px;
+    margin:auto">
+
+    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+         style="width:100%;border-radius:20px">
+
+    <div>
+      <h3 style="color:var(--accent)">Sunil Kumar</h3>
+      <p style="color:var(--muted)">Founder & Owner</p>
+
+      <p style="margin-top:15px;line-height:1.8">
+        Sunil Kumar ne SUNO Restaurant ki shuruaat
+        ek simple vision ke sath ki —
+        **logon ko premium taste affordable price par dena**.
+        Unka manna hai ki food quality kabhi compromise nahi honi chahiye.
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Fuga et quasi unde quis ratione iste illo facere mollitia consequatur earum officiis quidem corrupti dolore, libero, modi adipisci, reiciendis placeat aut?
+      </p>
+
+      <p style="margin-top:10px;line-height:1.8">
+        Unke leadership me SUNO ek trusted
+        aur popular restaurant brand bana.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section id="team">
+  <h2 class="title">Our Chefs & Staff</h2>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px">
+
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/men/45.jpg">
+      <div class="info" style="text-align:center">
+        <h3>Rahul Sharma</h3>
+        <p style="color:var(--muted)">Head Chef</p>
+        <p>10+ years experience in fast food & continental dishes.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/women/48.jpg">
+      <div class="info" style="text-align:center">
+        <h3>Maria Khan</h3>
+        <p style="color:var(--muted)">Pizza Specialist</p>
+        <p>Expert in Italian pizza & cheese recipes.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/men/61.jpg">
+      <div class="info" style="text-align:center">
+        <h3>Amit Verma</h3>
+        <p style="color:var(--muted)">Grill Master</p>
+        <p>Specialist in burgers, grills & BBQ.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://randomuser.me/api/portraits/women/55.jpg">
+      <div class="info" style="text-align:center">
+        <h3>Sara Ali</h3>
+        <p style="color:var(--muted)">Dessert Chef</p>
+        <p>Expert in cakes, brownies & desserts.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= AUTH ================= -->
+<div id="authModal" style="
+position:fixed;inset:0;background:rgba(0,0,0,.7);
+display:none;align-items:center;justify-content:center;z-index:5000">
+
+<div style="background:var(--card);padding:30px;border-radius:20px;width:90%;max-width:400px">
+<h2 id="authTitle">Login</h2>
+
+<input id="authName" placeholder="Name" style="width:100%;margin:8px;padding:10px;display:none">
+<input id="authEmail" placeholder="Email" style="width:100%;margin:8px;padding:10px">
+<input id="authPass" placeholder="Password" type="password" style="width:100%;margin:8px;padding:10px">
+
+<button class="btn" onclick="submitAuth()">Submit</button>
+<p style="margin-top:10px;cursor:pointer;color:var(--accent)" onclick="toggleAuth()">
+Switch to Signup
+</p>
+</div>
+</div>
+<section id="admin" style="display:none">
+<h2 class="title">Admin Dashboard</h2>
+
+<div class="menu">
+<div class="card"><h3>Total Orders</h3><p id="adminOrders">0</p></div>
+<div class="card"><h3>Total Revenue</h3><p>$<span id="adminRevenue">0</span></p></div>
+<div class="card"><h3>Active Users</h3><p id="adminUsers">1</p></div>
+</div>
+</section>
+<div id="success" style="
+position:fixed;inset:0;background:rgba(0,0,0,.7);
+display:none;align-items:center;justify-content:center;z-index:6000">
+
+<div style="background:var(--card);padding:30px;border-radius:20px;width:90%;max-width:420px">
+<h2 style="color:var(--accent)">Order Successful 🎉</h2>
+<p>Thank you for ordering from SUNO</p>
+<hr>
+<p><b>Order ID:</b> #SUNO<span id="orderId"></span></p>
+<p><b>Total:</b> $<span id="orderTotal"></span></p>
+<button class="btn" onclick="closeSuccess()">Close</button>
+</div>
+</div>
+<div id="toast" style="
+position:fixed;bottom:30px;left:50%;
+transform:translateX(-50%);
+background:var(--accent);color:#000;
+padding:12px 20px;border-radius:30px;
+display:none;z-index:8000">
+</div>
+
+<section>
+<h2 class="title">Our Location</h2>
+<iframe src="https://www.google.com/maps?q=restaurant&output=embed"></iframe>
+</section>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
